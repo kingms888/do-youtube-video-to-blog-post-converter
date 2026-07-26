@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>YouTube to Blog Post Converter | Etsy Sellers & Content Repurposing Tool</title>
+    <meta name="description" content="Free, browser-based YouTube video to blog post converter. Perfect for Etsy sellers, Shopify store owners, and Amazon sellers repurposing video content into SEO blog posts. No login, no uploads.">
+    <meta name="keywords" content="youtube transcript extractor, video to blog, etsy sellers, shopify product title seo, amazon listing grader, csv to json converter, etsy listing photo size checker, content repurposing">
+    <meta name="author" content="Organism Tools">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="YouTube to Blog Post Converter – Free Online Tool">
+    <meta property="og:description" content="Convert any YouTube video into a ready-to-publish blog post. Ideal for Etsy, Shopify, and Amazon sellers. Works entirely in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://organismtools.com/youtube-to-blog">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="YouTube to Blog Post Converter">
+    <meta name="twitter:description" content="Repurpose YouTube videos into blog posts instantly. No backend, no sign-up.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: #f5f7fa;
+            color: #1a1a2e;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 30px 25px;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0f0f1a;
+            letter-spacing: -0.02em;
+        }
+        .subhead {
+            font-size: 1.1rem;
+            color: #4a4a6a;
+            margin-bottom: 28px;
+            border-left: 4px solid #ff6b35;
+            padding-left: 16px;
+        }
+        .tool-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        .input-section {
+            background: #f8f9fc;
+            border-radius: 18px;
+            padding: 22px 20px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            color: #2d2d44;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #dde1e9;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: border 0.2s;
+            background: white;
+        }
+        input[type="text"]:focus {
+            border-color: #ff6b35;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.15);
+        }
+        .btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            width: 100%;
+            justify-content: center;
+        }
+        .btn:hover {
+            background: #e55a2b;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .output-area {
+            background: #ffffff;
+            border: 2px solid #eef0f5;
+            border-radius: 18px;
+            padding: 20px;
+            min-height: 200px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #1e1e2f;
+        }
+        .output-area:empty::before {
+            content: "Your blog post will appear here...";
+            color: #8e8ea0;
+            font-style: italic;
+        }
+        .placeholder-ad {
+            background: #f0f2f6;
+            border-radius: 16px;
+            padding: 18px 20px;
+            text-align: center;
+            color: #5a5a7a;
+            border: 1px dashed #c5c9d6;
+            font-size: 0.9rem;
+            margin: 20px 0 10px;
+        }
+        .placeholder-ad strong {
+            color: #2d2d44;
+        }
+        .affiliate-section {
+            background: #f0f4ff;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 20px 0 10px;
+            border-left: 4px solid #4a6cf7;
+        }
+        .affiliate-section h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+        .affiliate-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .affiliate-section li {
+            margin-bottom: 6px;
+        }
+        .affiliate-section a {
+            color: #4a6cf7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .affiliate-section a:hover {
+            text-decoration: underline;
+        }
+        .privacy-note {
+            font-size: 0.8rem;
+            color: #6b6b82;
+            background: #f2f3f8;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-top: 28px;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 20px;
+            margin-top: 14px;
+            font-size: 0.85rem;
+        }
+        .footer-links a {
+            color: #4a6cf7;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .error-msg {
+            color: #d32f2f;
+            background: #fdecea;
+            border-radius: 12px;
+            padding: 10px 16px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .success-badge {
+            color: #2e7d32;
+            background: #e8f5e9;
+            border-radius: 12px;
+            padding: 6px 14px;
+            display: inline-block;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px 16px; }
+            h1 { font-size: 1.6rem; }
+            .subhead { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 YouTube → Blog Post Converter</h1>
+            <div class="subhead">Repurpose any YouTube video into a polished blog post. Built for Etsy sellers, Shopify store owners, and Amazon sellers — no sign-up, no backend.</div>
+        </header>
+
+        <main class="tool-grid">
+            <section class="input-section" aria-label="Video input">
+                <label for="videoUrl">YouTube Video URL</label>
+                <input type="text" id="videoUrl" placeholder="Paste YouTube link here (e.g. https://youtu.be/...)" autocomplete="url" inputmode="url">
+                <button class="btn" id="convertBtn" aria-label="Convert video to blog post">
+                    <span id="btnText">✨ Convert to Blog Post</span>
+                    <span id="btnSpinner" class="spinner" style="display:none;"></span>
+                </button>
+                <div id="statusMsg"></div>
+            </section>
+
+            <section aria-label="Generated blog post">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                    <h2 style="font-size: 1.2rem; font-weight: 600;">📝 Your Blog Post</h2>
+                    <button id="copyBtn" class="btn" style="width: auto; padding: 8px 18px; font-size: 0.85rem; margin:0;">📋 Copy</button>
+                </div>
+                <div id="blogOutput" class="output-area" role="region" aria-live="polite"></div>
+            </section>
+
+            <!-- Visible ad placeholder -->
+            <div class="placeholder-ad" aria-label="Advertisement placeholder">
+                <strong>📢 Ad Placeholder</strong> — Promote your Etsy listing photo size checker, Shopify SEO tool, or Amazon listing grader here. <span style="color:#888;">(Contact for placement)</span>
+            </div>
+
+            <!-- Affiliate / Resource section -->
+            <aside class="affiliate-section" aria-label="Recommended tools for sellers">
+                <h3>🛠️ Tools for Etsy &amp; Shopify Sellers</h3>
+                <ul>
+                    <li>📐 <a href="#" target="_blank" rel="noopener">Etsy Listing Photo Size Checker</a> – Ensure your photos meet Etsy standards.</li>
+                    <li>🔍 <a href="#" target="_blank" rel="noopener">Shopify Product Title SEO Optimizer</a> – Boost your product visibility.</li>
+                    <li>⭐ <a href="#" target="_blank" rel="noopener">Amazon Listing Grader</a> – Score and improve your Amazon listings.</li>
+                    <li>🔄 <a href="#" target="_blank" rel="noopener">CSV to JSON Converter</a> – Quick data transformation for developers.</li>
+                </ul>
+                <p style="font-size:0.85rem; margin-top:8px; color:#5a5a7a;">Some links are affiliate-based. We may earn a small commission at no extra cost to you.</p>
+            </aside>
+        </main>
+
+        <footer>
+            <div class="privacy-note">
+                🔒 Privacy: Events may be counted anonymously for product improvement. No personal data collected. We never store your video URLs or generated content.
+            </div>
+            <div class="footer-links">
+                <a href="#" target="_blank" rel="noopener">Privacy Policy</a>
+                <a href="#" target="_blank" rel="noopener">Terms of Use</a>
+                <a href="#" target="_blank" rel="noopener">Contact</a>
+                <span>© 2025 Organism Tools</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- Privacy / metrics ----------
+            window.reportEvent = function(name, payload) {
+                if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+                    try {
+                        fetch(window.ORGANISM_METRICS_ENDPOINT, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ event: name, payload: payload, timestamp: new Date().toISOString() }),
+                            keepalive: true
+                        }).catch(() => {});
+                    } catch (e) { /* silent */ }
+                }
+            };
+
+            // ---------- DOM refs ----------
+            const videoUrlInput = document.getElementById('videoUrl');
+            const convertBtn = document.getElementById('convertBtn');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const blogOutput = document.getElementById('blogOutput');
+            const statusMsg = document.getElementById('statusMsg');
+            const copyBtn = document.getElementById('copyBtn');
+
+            // ---------- Helper: extract video ID ----------
+            function extractVideoId(url) {
+                if (!url || url.trim() === '') return null;
+                const trimmed = url.trim();
+                // Patterns
+                const patterns = [
+                    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+                    /^([a-zA-Z0-9_-]{11})$/
+                ];
+                for (let p of patterns) {
+                    const match = trimmed.match(p);
+                    if (match && match[1]) return match[1];
+                }
+                return null;
+            }
+
+            // ---------- Fetch transcript via proxy (no backend, uses corsproxy.io demo) ----------
+            async function fetchTranscript(videoId) {
+                // Using a public CORS proxy to fetch from YouTube's transcript API
+                // This is a free, rate-limited proxy. For production, consider your own proxy.
+                const proxyUrl = 'https://corsproxy.io/?url=';
+                const targetUrl = `https://youtubetranscript.com/?v=${videoId}&format=json`;
+                const response = await fetch(proxyUrl + encodeURIComponent(targetUrl));
+                if (!response.ok) {
+                    throw new Error(`Transcript fetch failed (HTTP ${response.status})`);
+                }
+                const data = await response.json();
+                if (!data || !Array.isArray(data) || data.length === 0) {
+                    throw new Error('No transcript segments found. The video may not have captions.');
+                }
+                return data;
+            }
+
+            // ---------- Convert transcript to blog post ----------
+            function generateBlogPost(segments, videoUrl) {
+                // Combine text
+                const fullText = segments.map(s => s.text).join(' ').replace(/\s+/g, ' ').trim();
+                // Simple blog generation
+                const sentences = fullText.match(/[^.!?]+[.!?]+/g) || [fullText];
+                const intro = sentences.slice(0, 2).join(' ');
+                const body = sentences.slice(2, -2).join(' ');
+                const conclusion = sentences.slice(-2).join(' ');
+
+                const title = `Video Insights: ${fullText.split(' ').slice(0, 8).join(' ')}...`;
+                const blog = `
+# ${title}
+
+**Source:** [YouTube Video](${videoUrl})
+
+---
+
+## Introduction
+${intro || 'In this video, the creator shares valuable insights.'}
+
+---
+
+## Key Points
+${body || fullText.substring(0, 800) + '...'}
+
+---
+
+## Conclusion & Takeaways
+${conclusion || 'Watch the full video for more details.'}
+
+---
+
+*Blog post generated automatically from YouTube transcript. For Etsy sellers, Shopify merchants, and Amazon sellers — repurpose your video content effortlessly.*
+                `.trim();
+                return blog;
+            }
+
+            // ---------- Main conversion ----------
+            async function handleConvert() {
+                const url = videoUrlInput.value.trim();
+                if (!url) {
+                    statusMsg.innerHTML = '<div class="error-msg">⚠️ Please enter a YouTube video URL.</div>';
+                    return;
+                }
+                const videoId = extractVideoId(url);
+                if (!videoId) {
+                    statusMsg.innerHTML = '<div class="error-msg">❌ Invalid YouTube URL. Please check and try again.</div>';
+                    return;
+                }
+
+                // Disable button, show spinner
+                convertBtn.disabled = true;
+                btnText.textContent = 'Fetching transcript...';
+                btnSpinner.style.display = 'inline-block';
+                statusMsg.innerHTML = '';
+                blogOutput.textContent = '';
+
+                // Report event
+                reportEvent('convert_attempt', { videoId: videoId });
+
+                try {
+                    const segments = await fetchTranscript(videoId);
+                    const blogPost = generateBlogPost(segments, url);
+                    blogOutput.textContent = blogPost;
+                    statusMsg.innerHTML = '<div class="success-badge">✅ Blog post generated successfully!</div>';
+                    reportEvent('convert_success', { videoId: videoId, segmentsCount: segments.length });
+                } catch (err) {
+                    console.error(err);
+                    let userMsg = err.message || 'Unknown error.';
+                    // Provide helpful hints
+                    if (userMsg.includes('Failed to fetch') || userMsg.includes('NetworkError')) {
+                        userMsg = 'Network issue. The free proxy may be rate-limited. Try again in a few seconds, or use a different video.';
+                    }
+                    statusMsg.innerHTML = `<div class="error-msg">⚠️ ${userMsg}</div>`;
+                    reportEvent('convert_error', { videoId: videoId, error: userMsg });
+                } finally {
+                    convertBtn.disabled = false;
+                    btnText.textContent = '✨ Convert to Blog Post';
+                    btnSpinner.style.display = 'none';
+                }
+            }
+
+            // ---------- Copy to clipboard ----------
+            function handleCopy() {
+                const text = blogOutput.textContent;
+                if (!text) {
+                    statusMsg.innerHTML = '<div class="error-msg">📭 Nothing to copy. Generate a blog post first.</div>';
+                    return;
+                }
+                navigator.clipboard.writeText(text).then(() => {
+                    statusMsg.innerHTML = '<div class="success-badge">📋 Copied to clipboard!</div>';
+                    reportEvent('copy_blog', { length: text.length });
+                }).catch(() => {
+                    // Fallback
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    statusMsg.innerHTML = '<div class="success-badge">📋 Copied!</div>';
+                });
+            }
+
+            // ---------- Event listeners ----------
+            convertBtn.addEventListener('click', handleConvert);
+            copyBtn.addEventListener('click', handleCopy);
+
+            // Allow Enter key in input
+            videoUrlInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    convertBtn.click();
+                }
+            });
+
+            // ---------- Init: report page view ----------
+            reportEvent('page_view', { tool: 'youtube-to-blog' });
+        })();
+    </script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
